@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>LoverWatch 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color: white;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 15px;
+}
+
+h2 {
+  text-align: center;
+}
+
+input, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+button {
+  background: #ff4d88;
+  color: white;
+  font-size: 16px;
+}
+
+.hidden {
+  display: none;
+}
+
+video {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 10px;
+  background: black;
+}
+
+.chat {
+  height: 150px;
+  background: #1c1c1c;
+  margin-top: 10px;
+  padding: 8px;
+  overflow-y: auto;
+  border-radius: 6px;
+}
+
+.msg {
+  margin-bottom: 6px;
+}
+
+.emoji button {
+  width: auto;
+  margin: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- CREATE ROOM -->
+<div id="createRoom">
+  <h2>💖 Create Room</h2>
+  <input id="myName" placeholder="Your Name">
+  <input id="loverName" placeholder="Lover Name">
+  <input id="roomPass" type="password" placeholder="Room Password">
+  <button onclick="createRoom()">Create Room</button>
+</div>
+
+<!-- JOIN ROOM -->
+<div id="joinRoom" class="hidden">
+  <h2>🔐 Enter Password</h2>
+  <input id="joinPass" type="password" placeholder="Password">
+  <button onclick="joinRoom()">Enter Room</button>
+</div>
+
+<!-- ROOM PAGE -->
+<div id="roomPage" class="hidden">
+  <h2 id="roomTitle"></h2>
+
+  <!-- PHONE VIDEO PICK -->
+  <input type="file" accept="video/*" onchange="loadVideo(this)">
+
+  <video id="video" controls></video>
+
+  <p>🔗 Invite Link</p>
+  <input id="inviteLink" readonly>
+
+  <div class="chat" id="chatBox"></div>
+
+  <input id="chatInput" placeholder="Type message">
+  <button onclick="sendMsg()">Send</button>
+
+  <div class="emoji">
+    <button onclick="sendEmoji('❤️')">❤️</button>
+    <button onclick="sendEmoji('😘')">😘</button>
+    <button onclick="sendEmoji('🤗')">🤗</button>
+    <button onclick="sendEmoji('💋')">💋</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+let myName = "";
+let loverName = "";
+let roomPassword = "";
+
+function createRoom() {
+  myName = document.getElementById("myName").value;
+  loverName = document.getElementById("loverName").value;
+  roomPassword = document.getElementById("roomPass").value;
+
+  if (!myName || !loverName || !roomPassword) {
+    alert("Fill all fields");
+    return;
+  }
+
+  document.getElementById("createRoom").classList.add("hidden");
+  document.getElementById("joinRoom").classList.remove("hidden");
+
+  document.getElementById("inviteLink").value =
+    window.location.href.split("?")[0];
+}
+
+function joinRoom() {
+  let pass = document.getElementById("joinPass").value;
+
+  if (pass !== roomPassword) {
+    alert("Wrong password ❌");
+    return;
+  }
+
+  document.getElementById("joinRoom").classList.add("hidden");
+  document.getElementById("roomPage").classList.remove("hidden");
+
+  document.getElementById("roomTitle").innerText =
+    myName + " 💕 " + loverName;
+}
+
+function loadVideo(input) {
+  const file = input.files[0];
+  if (!file) return;
+
+  const video = document.getElementById("video");
+  video.src = URL.createObjectURL(file);
+  video.play();
+}
+
+function sendMsg() {
+  let input = document.getElementById("chatInput");
+  if (input.value === "") return;
+
+  let div = document.createElement("div");
+  div.className = "msg";
+  div.innerText = myName + ": " + input.value;
+  document.getElementById("chatBox").appendChild(div);
+
+  input.value = "";
+}
+
+function sendEmoji(e) {
+  let div = document.createElement("div");
+  div.className = "msg";
+  div.innerText = myName + ": " + e;
+  document.getElementById("chatBox").appendChild(div);
+}
+</script>
+
+</body>
+</html>
